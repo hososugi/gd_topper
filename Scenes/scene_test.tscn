@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://bf26k1n1o2ou2"]
+
+[ext_resource type="Texture2D" uid="uid://b6widci21ucmo" path="res://Environment/Grass/t_grass.png" id="1_3q13h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oqoec"]
+albedo_texture = ExtResource("1_3q13h")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oxcob"]
+size = Vector2(60, 60)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dplmw"]
+size = Vector3(60, 0.001, 60)
+
+[node name="Scene" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9549231, 0.10690704, 0.27693415, -0.10690702, -0.74645233, 0.6567951, 0.27693415, -0.656795, -0.7013755, 0, 24.346203, 0)
+visible = false
+shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(0.9870103, 0, -0.16065642, 0, 1, 0, 0.16065642, 0, 0.9870103, 0.031589687, -0.20590818, 0.0051418776)
+
+[node name="MI_Terrain" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_oqoec")
+mesh = SubResource("PlaneMesh_oxcob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MI_Terrain"]
+transform = Transform3D(0.99999624, 0, -5.811453e-07, 0, 1, 0, 5.811453e-07, 0, 0.99999624, -0.0040000007, 0, 0)
+shape = SubResource("BoxShape3D_dplmw")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, 0.37460658, 0, -0.37460658, 0.92718387, 0, 16.717556, 11.887)
+projection = 1
