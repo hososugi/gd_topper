@@ -15,7 +15,7 @@ const directions = {
 
 func _ready():
 	animator = $AnimatedSprite2D
-	animator.play("Idle_D")
+	animator.play("Idle_Down")
 
 
 func _physics_process(delta: float) -> void:
