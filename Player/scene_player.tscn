@@ -1,6 +1,6 @@
-[gd_scene load_steps=55 format=3 uid="uid://5c2xkv8dldnh"]
+[gd_scene load_steps=56 format=3 uid="uid://5c2xkv8dldnh"]
 
-[ext_resource type="Script" uid="uid://broxqo2c1hj57" path="res://Player/sc_player_controller.gd" id="1_0x72o"]
+[ext_resource type="Script" uid="uid://broxqo2c1hj57" path="res://script_player_controller.gd" id="1_0x72o"]
 [ext_resource type="Texture2D" uid="uid://cdotxrlyy3w2p" path="res://Player/t_player.png" id="1_u65py"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0x72o"]
@@ -223,7 +223,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_6omi3")
 }],
 "loop": true,
-"name": &"Attack_D",
+"name": &"Attack_Down",
 "speed": 5.0
 }, {
 "frames": [{
@@ -240,7 +240,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_yp8u2")
 }],
 "loop": true,
-"name": &"Attack_R",
+"name": &"Attack_Right",
 "speed": 5.0
 }, {
 "frames": [{
@@ -257,7 +257,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_j2m0p")
 }],
 "loop": true,
-"name": &"Attack_U",
+"name": &"Attack_Up",
 "speed": 5.0
 }, {
 "frames": [{
@@ -294,7 +294,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_8oq10")
 }],
 "loop": true,
-"name": &"Idle_D",
+"name": &"Idle_Down",
 "speed": 5.0
 }, {
 "frames": [{
@@ -317,7 +317,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_04cs2")
 }],
 "loop": true,
-"name": &"Idle_R",
+"name": &"Idle_Right",
 "speed": 5.0
 }, {
 "frames": [{
@@ -340,7 +340,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_ouijy")
 }],
 "loop": true,
-"name": &"Idle_U",
+"name": &"Idle_Up",
 "speed": 5.0
 }, {
 "frames": [{
@@ -363,7 +363,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_plpxx")
 }],
 "loop": true,
-"name": &"Walk_D",
+"name": &"Walk_Down",
 "speed": 5.0
 }, {
 "frames": [{
@@ -386,7 +386,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_43hfr")
 }],
 "loop": true,
-"name": &"Walk_R",
+"name": &"Walk_Right",
 "speed": 5.0
 }, {
 "frames": [{
@@ -409,16 +409,24 @@ animations = [{
 "texture": SubResource("AtlasTexture_aofh7")
 }],
 "loop": true,
-"name": &"Walk_U",
+"name": &"Walk_Up",
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_a2wvi"]
+radius = 4.0
+
 [node name="Player" type="CharacterBody2D"]
+y_sort_enabled = true
 script = ExtResource("1_0x72o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_e43ue")
-animation = &"Idle_R"
-frame_progress = 0.061167862
+animation = &"Walk_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_a2wvi")
+
+[node name="Camera2D" type="Camera2D" parent="."]
