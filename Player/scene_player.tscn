@@ -1,7 +1,10 @@
-[gd_scene load_steps=56 format=3 uid="uid://5c2xkv8dldnh"]
+[gd_scene load_steps=59 format=3 uid="uid://5c2xkv8dldnh"]
 
-[ext_resource type="Script" uid="uid://broxqo2c1hj57" path="res://script_player_controller.gd" id="1_0x72o"]
+[ext_resource type="Script" uid="uid://broxqo2c1hj57" path="res://Player/player_controller.gd" id="1_0x72o"]
 [ext_resource type="Texture2D" uid="uid://cdotxrlyy3w2p" path="res://Player/t_player.png" id="1_u65py"]
+[ext_resource type="Script" uid="uid://f5bhmgxpctjg" path="res://Player/player_state_machine.gd" id="3_kamhm"]
+[ext_resource type="Script" uid="uid://di0kdhvwqaf0h" path="res://Player/state_idle.gd" id="4_tiqdv"]
+[ext_resource type="Script" uid="uid://b7e4arks3ebk6" path="res://Player/state_walk.gd" id="5_evjiv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0x72o"]
 atlas = ExtResource("1_u65py")
@@ -421,12 +424,20 @@ y_sort_enabled = true
 script = ExtResource("1_0x72o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_e43ue")
 animation = &"Walk_Right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -3)
+position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_a2wvi")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_kamhm")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("4_tiqdv")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("5_evjiv")
